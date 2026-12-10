@@ -1,0 +1,42 @@
+name: qevane-local
+services:
+  archive:
+    build:
+      context: .
+      dockerfile: infrastructure/Archive.Dockerfile
+    command: ["-dir","/data","-listen","0.0.0.0:8080"]
+    ports:
+      - "127.0.0.1:18782:8080"
+    volumes:
+      - objects:/data
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  rpc-fixture:
+    build:
+      context: .
+      dockerfile: infrastructure/Fixture.Dockerfile
+    environment:
+      QEVANE_FIXTURE_HOST: 0.0.0.0
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:18781/',timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  indexer:
+    profiles: [tools]
+    build:
+      context: .
+      dockerfile: infrastructure/Indexer.Dockerfile
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  cli:
+    profiles: [tools]
+    build:
+      context: .
+      dockerfile: infrastructure/CLI.Dockerfile
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  objects:

@@ -1,5 +1,6 @@
 """Deterministic local JSON-RPC fixture; never represents a live chain."""
 import json
+import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 H = lambda c: "0x" + c * 64
@@ -37,4 +38,4 @@ class Handler(BaseHTTPRequestHandler):
             self.send_error(400)
 
 if __name__ == "__main__":
-    ThreadingHTTPServer(("127.0.0.1",18781),Handler).serve_forever()
+    ThreadingHTTPServer((os.environ.get("QEVANE_FIXTURE_HOST","127.0.0.1"),18781),Handler).serve_forever()

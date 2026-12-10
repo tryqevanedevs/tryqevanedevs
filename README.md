@@ -358,6 +358,15 @@ flowchart LR
 
 The suite checks the reference capsule, expected digest, round-trip storage, rejection of a modified capsule and a missing object. See the [integration manifest](integration/baseline.json), [fixture server](integration/rpc_fixture.py) and [round-trip assertions](integration/roundtrip.js). The V3 source explorer remains a historical pinned snapshot. The newer implementation references are in the integration manifest. Contract tests are separate; the browser frontend remains V2.2.
 
+## Local container infrastructure
+
+[![Docker integration](https://github.com/tryqevanedevs/tryqevanedevs/actions/workflows/docker.yml/badge.svg?branch=main)](https://github.com/tryqevanedevs/tryqevanedevs/actions/workflows/docker.yml)
+
+The engineering hub now includes a development-only Compose environment with a synthetic RPC fixture, Python Indexer, Node CLI and Go Archive. Run the [local infrastructure guide](infrastructure/README.md) to reproduce the round trip. Source is pinned in [pins.json](infrastructure/pins.json). This is not public backend deployment.
+
+- [CLI implementation](https://github.com/tryqevanedevs/Qevane-sdk/blob/main/bin/qevane.js)
+- [Rust integrity implementation](https://github.com/tryqevanedevs/Qevane-core/tree/main/rust): safe-integer canonical JSON subset, cross-language digest tests
+
 ## Engineering milestones
 
 | Track | Implemented foundation | Next engineering target |

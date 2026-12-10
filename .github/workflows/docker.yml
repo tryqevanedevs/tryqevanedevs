@@ -1,0 +1,14 @@
+name: Docker integration
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 infrastructure/prepare.py
+      - run: bash infrastructure/smoke.sh
+      - if: failure()
+        run: docker compose logs || true

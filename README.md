@@ -10,6 +10,9 @@
 [![Documentation](https://img.shields.io/badge/Engineering-Documentation-9daebc?style=flat-square)](https://github.com/tryqevanedevs/Qevane-docs)
 [![Workspace](https://img.shields.io/badge/Lens-V2.2-ada7c8?style=flat-square)](https://github.com/tryqevanedevs/qevane-lens)
 
+
+**Official domain:** [qevane.com](https://qevane.com) · Hosting configuration pending.
+
 </div>
 
 [Architecture](#system-architecture) · [Repositories](#repository-ecosystem) · [Source explorer](#source-explorer) · [Reference fixture](#reproducible-evidence-reference) · [Protocol lifecycle](#protocol-lifecycle) · [Developer quickstart](#developer-quickstart) · [Verification](#verification-model) · [Engineering checks](#engineering-verification) · [Roadmap](#development-roadmap)

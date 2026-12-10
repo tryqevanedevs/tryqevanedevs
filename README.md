@@ -12,7 +12,7 @@
 
 </div>
 
-[Architecture](#system-architecture) · [Repositories](#repository-ecosystem) · [Protocol lifecycle](#protocol-lifecycle) · [Developer quickstart](#developer-quickstart) · [Verification](#verification-model) · [Engineering checks](#engineering-verification) · [Roadmap](#development-roadmap)
+[Architecture](#system-architecture) · [Repositories](#repository-ecosystem) · [Source explorer](#source-explorer) · [Reference fixture](#reproducible-evidence-reference) · [Protocol lifecycle](#protocol-lifecycle) · [Developer quickstart](#developer-quickstart) · [Verification](#verification-model) · [Engineering checks](#engineering-verification) · [Roadmap](#development-roadmap)
 
 ## Proof Beyond the Present
 
@@ -47,6 +47,10 @@ flowchart TD
     P -. optional digest commitment .-> E[Qevane Contracts]
     L[Qevane Lens V2.2] -. compatible evidence format .-> V
     D[Qevane Docs] -. specifications .-> P
+    classDef optical fill:#d5d5ed,stroke:#777e99,color:#17191d;
+    classDef data fill:#e0e8ed,stroke:#8194a5,color:#17191d;
+    class P,C,V optical;
+    class I,S,A data;
 ```
 
 ## Repository ecosystem
@@ -62,6 +66,24 @@ flowchart TD
 | [**Archive**](https://github.com/tryqevanedevs/Qevane-archive) | Local content-addressed HTTP storage | Go |
 | [**Contracts**](https://github.com/tryqevanedevs/Qevane-contracts) | Experimental sender-specific digest commitments | Solidity · Foundry |
 | [**Docs**](https://github.com/tryqevanedevs/Qevane-docs) | Architecture, specifications and integration guides | Markdown · Mermaid |
+
+## Source explorer
+
+A reproducible snapshot of the companion repositories, with direct links to implementation and validation files at their recorded commits.
+
+| Component | Source | Validation / reference | Snapshot |
+| :--- | :--- | :--- | :--- |
+| [qevane-lens](https://github.com/tryqevanedevs/qevane-lens) | [app.js](https://github.com/tryqevanedevs/qevane-lens/blob/da9c5b4ccaeb8cd28c46e92fb42657ed4fbb0299/app.js) | [tests/core.test.cjs](https://github.com/tryqevanedevs/qevane-lens/blob/da9c5b4ccaeb8cd28c46e92fb42657ed4fbb0299/tests/core.test.cjs) | [`da9c5b4`](https://github.com/tryqevanedevs/qevane-lens/commit/da9c5b4ccaeb8cd28c46e92fb42657ed4fbb0299) |
+| [Qevane-core](https://github.com/tryqevanedevs/Qevane-core) | [src/index.js](https://github.com/tryqevanedevs/Qevane-core/blob/d59d445682e07ee1d0a88b0cfcc0d5b7cea2d92c/src/index.js) | [test/core.test.js](https://github.com/tryqevanedevs/Qevane-core/blob/d59d445682e07ee1d0a88b0cfcc0d5b7cea2d92c/test/core.test.js) | [`d59d445`](https://github.com/tryqevanedevs/Qevane-core/commit/d59d445682e07ee1d0a88b0cfcc0d5b7cea2d92c) |
+| [Qevane-protocol](https://github.com/tryqevanedevs/Qevane-protocol) | [src/index.js](https://github.com/tryqevanedevs/Qevane-protocol/blob/e53446b41bddca45b92c6626ebc2c70483121afd/src/index.js) | [test/protocol.test.js](https://github.com/tryqevanedevs/Qevane-protocol/blob/e53446b41bddca45b92c6626ebc2c70483121afd/test/protocol.test.js) | [`e53446b`](https://github.com/tryqevanedevs/Qevane-protocol/commit/e53446b41bddca45b92c6626ebc2c70483121afd) |
+| [Qevane-verifier](https://github.com/tryqevanedevs/Qevane-verifier) | [src/index.js](https://github.com/tryqevanedevs/Qevane-verifier/blob/de5adf68a7d8b4819ab1457f229596bb0bbceb64/src/index.js) | [test/verifier.test.js](https://github.com/tryqevanedevs/Qevane-verifier/blob/de5adf68a7d8b4819ab1457f229596bb0bbceb64/test/verifier.test.js) | [`de5adf6`](https://github.com/tryqevanedevs/Qevane-verifier/commit/de5adf68a7d8b4819ab1457f229596bb0bbceb64) |
+| [Qevane-indexer](https://github.com/tryqevanedevs/Qevane-indexer) | [indexer.py](https://github.com/tryqevanedevs/Qevane-indexer/blob/e013b4951da0a2094513be7297d142069c730fde/indexer.py) | [tests/test_indexer.py](https://github.com/tryqevanedevs/Qevane-indexer/blob/e013b4951da0a2094513be7297d142069c730fde/tests/test_indexer.py) | [`e013b49`](https://github.com/tryqevanedevs/Qevane-indexer/commit/e013b4951da0a2094513be7297d142069c730fde) |
+| [Qevane-sdk](https://github.com/tryqevanedevs/Qevane-sdk) | [src/index.js](https://github.com/tryqevanedevs/Qevane-sdk/blob/7a10570124f3fb8cdd446d5481c2ce8732be67d3/src/index.js) | [test/integration.test.js](https://github.com/tryqevanedevs/Qevane-sdk/blob/7a10570124f3fb8cdd446d5481c2ce8732be67d3/test/integration.test.js) | [`7a10570`](https://github.com/tryqevanedevs/Qevane-sdk/commit/7a10570124f3fb8cdd446d5481c2ce8732be67d3) |
+| [Qevane-archive](https://github.com/tryqevanedevs/Qevane-archive) | [main.go](https://github.com/tryqevanedevs/Qevane-archive/blob/4374483e4069f4f9e41852579a1cfcee8ebd5d51/main.go) | [main_test.go](https://github.com/tryqevanedevs/Qevane-archive/blob/4374483e4069f4f9e41852579a1cfcee8ebd5d51/main_test.go) | [`4374483`](https://github.com/tryqevanedevs/Qevane-archive/commit/4374483e4069f4f9e41852579a1cfcee8ebd5d51) |
+| [Qevane-contracts](https://github.com/tryqevanedevs/Qevane-contracts) | [src/EvidenceRegistry.sol](https://github.com/tryqevanedevs/Qevane-contracts/blob/9ffe343d5c84efec0a31b0926e57266604c63cae/src/EvidenceRegistry.sol) | [test/EvidenceRegistry.t.sol](https://github.com/tryqevanedevs/Qevane-contracts/blob/9ffe343d5c84efec0a31b0926e57266604c63cae/test/EvidenceRegistry.t.sol) | [`9ffe343`](https://github.com/tryqevanedevs/Qevane-contracts/commit/9ffe343d5c84efec0a31b0926e57266604c63cae) |
+| [Qevane-docs](https://github.com/tryqevanedevs/Qevane-docs) | [spec/state-capsule-v1.md](https://github.com/tryqevanedevs/Qevane-docs/blob/6a4c367f638d43bf645f57b7298d6f4c79478868/spec/state-capsule-v1.md) | [guides/local-integration.md](https://github.com/tryqevanedevs/Qevane-docs/blob/6a4c367f638d43bf645f57b7298d6f4c79478868/guides/local-integration.md) | [`6a4c367`](https://github.com/tryqevanedevs/Qevane-docs/commit/6a4c367f638d43bf645f57b7298d6f4c79478868) |
+
+The [machine-readable baseline](baseline.json) records full commit identifiers. This is a source snapshot, not a deployed release.
 
 ## Protocol lifecycle
 
@@ -121,6 +143,38 @@ objectId  = hex(SHA-256(raw stored JSON bytes))
 ```
 
 The digest is a project-specific canonical JSON representation, not a claim of RFC 8785 conformance. The two identifiers are not interchangeable. See the [wire specification](https://github.com/tryqevanedevs/Qevane-docs/blob/main/spec/state-capsule-v1.md).
+
+## Reproducible evidence reference
+
+[![Reference capsule](https://github.com/tryqevanedevs/tryqevanedevs/actions/workflows/reference.yml/badge.svg?branch=main)](https://github.com/tryqevanedevs/tryqevanedevs/actions/workflows/reference.yml)
+
+This profile repository also includes a synthetic State Capsule, its source observation, and a four-case regression suite importing the actual commit-pinned Core, Protocol and Verifier packages.
+
+| Field | Reference value |
+| :--- | :--- |
+| Source | Synthetic fixture |
+| Block | 42 (illustrative) |
+| Transaction count | 2 |
+| Gas used / limit | 100 / 200 |
+| Algorithm | SHA-256 |
+| Chain authenticated | false |
+
+**Expected canonical digest**
+
+```text
+df3bd90324db9c6873c9c6b5a0a45d612476a9db80d789828cf915ea8db2781b
+```
+
+[Observation JSON](examples/observation.json) · [Complete capsule JSON](examples/capsule.json) · [Regression suite](test/reference.test.js)
+
+```bash
+git clone https://github.com/tryqevanedevs/tryqevanedevs.git
+cd tryqevanedevs
+npm install --ignore-scripts
+npm test
+```
+
+The fixture's expected digest was calculated independently from its canonical JSON. The regression suite checks compatibility, hash reproduction, tamper detection and the difference between a recomputed digest and an independently supplied expected digest. It does not prove a real historical block.
 
 ## Dependency matrix
 
@@ -208,6 +262,16 @@ The package is not published to npm. For actual RPC observations and the complet
 | `chainAuthenticated` | Always false in this baseline |
 
 An attacker can modify a payload and recompute its included digest. A trusted external digest is necessary to detect that substitution. Neither a matching digest nor a commitment registry authenticates the underlying historical state.
+
+### Evidence threat model
+
+| Failure mode | Current control | Remaining boundary |
+| :--- | :--- | :--- |
+| Payload modification | Recompute canonical digest | Trusted expected digest needed to resist rehashing |
+| Archive file corruption | SHA-256 of raw stored bytes | No replication or availability guarantees |
+| Invalid RPC response | Quantity, hash and field validation | Provider authenticity and finality are not established |
+| Cross-version drift | Commit-pinned dependencies and reference fixture | Future migration policy needed |
+| False proof claim | Explicit chainAuthenticated=false | Authenticated state and receipt proofs not implemented |
 
 ### Archive interface
 

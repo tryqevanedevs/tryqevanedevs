@@ -1,0 +1,12 @@
+{
+  "number": 42,
+  "timestamp": 1700000000000,
+  "date": "2023-11-14 22:13",
+  "hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "stateRoot": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "receiptsRoot": "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "transactionCount": 2,
+  "gasUsed": 100,
+  "gasLimit": 200,
+  "chainId": 1
+}

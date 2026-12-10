@@ -1,0 +1,74 @@
+{
+  "schema": "qevane.engineering-baseline/1",
+  "description": "Pinned source reference snapshot; not a release or a deployment manifest.",
+  "repositories": [
+    {
+      "name": "qevane-lens",
+      "url": "https://github.com/tryqevanedevs/qevane-lens",
+      "commit": "da9c5b4ccaeb8cd28c46e92fb42657ed4fbb0299",
+      "source": "app.js",
+      "validation": "tests/core.test.cjs"
+    },
+    {
+      "name": "Qevane-core",
+      "url": "https://github.com/tryqevanedevs/Qevane-core",
+      "commit": "d59d445682e07ee1d0a88b0cfcc0d5b7cea2d92c",
+      "source": "src/index.js",
+      "validation": "test/core.test.js"
+    },
+    {
+      "name": "Qevane-protocol",
+      "url": "https://github.com/tryqevanedevs/Qevane-protocol",
+      "commit": "e53446b41bddca45b92c6626ebc2c70483121afd",
+      "source": "src/index.js",
+      "validation": "test/protocol.test.js"
+    },
+    {
+      "name": "Qevane-verifier",
+      "url": "https://github.com/tryqevanedevs/Qevane-verifier",
+      "commit": "de5adf68a7d8b4819ab1457f229596bb0bbceb64",
+      "source": "src/index.js",
+      "validation": "test/verifier.test.js"
+    },
+    {
+      "name": "Qevane-indexer",
+      "url": "https://github.com/tryqevanedevs/Qevane-indexer",
+      "commit": "e013b4951da0a2094513be7297d142069c730fde",
+      "source": "indexer.py",
+      "validation": "tests/test_indexer.py"
+    },
+    {
+      "name": "Qevane-sdk",
+      "url": "https://github.com/tryqevanedevs/Qevane-sdk",
+      "commit": "7a10570124f3fb8cdd446d5481c2ce8732be67d3",
+      "source": "src/index.js",
+      "validation": "test/integration.test.js"
+    },
+    {
+      "name": "Qevane-archive",
+      "url": "https://github.com/tryqevanedevs/Qevane-archive",
+      "commit": "4374483e4069f4f9e41852579a1cfcee8ebd5d51",
+      "source": "main.go",
+      "validation": "main_test.go"
+    },
+    {
+      "name": "Qevane-contracts",
+      "url": "https://github.com/tryqevanedevs/Qevane-contracts",
+      "commit": "9ffe343d5c84efec0a31b0926e57266604c63cae",
+      "source": "src/EvidenceRegistry.sol",
+      "validation": "test/EvidenceRegistry.t.sol"
+    },
+    {
+      "name": "Qevane-docs",
+      "url": "https://github.com/tryqevanedevs/Qevane-docs",
+      "commit": "6a4c367f638d43bf645f57b7298d6f4c79478868",
+      "source": "spec/state-capsule-v1.md",
+      "validation": "guides/local-integration.md"
+    }
+  ],
+  "fixture": {
+    "source": "synthetic-fixture",
+    "path": "examples/capsule.json",
+    "expectedDigest": "df3bd90324db9c6873c9c6b5a0a45d612476a9db80d789828cf915ea8db2781b"
+  }
+}

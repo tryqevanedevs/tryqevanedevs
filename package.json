@@ -1,0 +1,17 @@
+{
+  "name": "qevane-engineering-reference",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@qevane/core": "git+https://github.com/tryqevanedevs/Qevane-core.git#d59d445682e07ee1d0a88b0cfcc0d5b7cea2d92c",
+    "@qevane/protocol": "git+https://github.com/tryqevanedevs/Qevane-protocol.git#e53446b41bddca45b92c6626ebc2c70483121afd",
+    "@qevane/verifier": "git+https://github.com/tryqevanedevs/Qevane-verifier.git#de5adf68a7d8b4819ab1457f229596bb0bbceb64"
+  }
+}

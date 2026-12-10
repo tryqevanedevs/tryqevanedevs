@@ -20,10 +20,10 @@
 ## $QEVA — Official contract address
 
 - **Token:** Qevane ($QEVA)
-- **Contract address:** Not published
+- **Contract address:** `0x855ffd86e147a57a2894fa5bd41b80ccfd15f389`
 - **Official website:** [qevane.com](https://qevane.com)
 
-The official contract address has not been published. No active token utility is asserted.
+Address supplied by the project owner. This reference does not establish active token utility or validate the contract on-chain.
 
 ## Proof Beyond the Present
 

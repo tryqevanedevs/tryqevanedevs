@@ -1,0 +1,51 @@
+name: Local ecosystem integration
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  roundtrip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: tryqevanedevs/Qevane-indexer
+          ref: 3fe2e9b9579b10b7e2cefef51774b7098a506928
+          path: dependencies/indexer
+      - uses: actions/checkout@v4
+        with:
+          repository: tryqevanedevs/Qevane-archive
+          ref: e4131dfb8f3ca423521baaba9f820a9404d080ae
+          path: dependencies/archive
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+          cache: false
+      - run: npm install --ignore-scripts
+      - name: Compile actual Go archive
+        run: cd dependencies/archive && go build -o "$RUNNER_TEMP/qevane-archive" .
+      - name: Run synthetic RPC to archive round trip
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 integration/rpc_fixture.py > "$RUNNER_TEMP/rpc.log" 2>&1 &
+          RPC_PID=$!
+          "$RUNNER_TEMP/qevane-archive" -dir "$RUNNER_TEMP/qevane-objects" -listen 127.0.0.1:18782 > "$RUNNER_TEMP/archive.log" 2>&1 &
+          ARCHIVE_PID=$!
+          trap 'kill "$RPC_PID" "$ARCHIVE_PID" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl -sS --max-time 1 http://127.0.0.1:18781/ >/dev/null 2>&1 && curl -sS --max-time 1 http://127.0.0.1:18782/ >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          python3 dependencies/indexer/indexer.py --rpc http://127.0.0.1:18781 --chain-id 1 --start 42 --end 42 --db "$RUNNER_TEMP/history.sqlite" > observation.json
+          node integration/roundtrip.js observation.json
+      - name: Print service logs on failure
+        if: failure()
+        run: cat "$RUNNER_TEMP/rpc.log" "$RUNNER_TEMP/archive.log" || true

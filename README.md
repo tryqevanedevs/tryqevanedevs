@@ -334,6 +334,25 @@ flowchart LR
 
 Badges report the actual GitHub workflow state; they are not production uptime or security audit indicators.
 
+## Local ecosystem integration
+
+[![Local ecosystem integration](https://github.com/tryqevanedevs/tryqevanedevs/actions/workflows/integration.yml/badge.svg?branch=main)](https://github.com/tryqevanedevs/tryqevanedevs/actions/workflows/integration.yml)
+
+The engineering hub includes a second workflow exercising the actual Python Indexer and compiled Go Archive with the upgraded SDK and its pinned Protocol, Verifier and Core dependencies. The RPC server is an explicitly synthetic local fixture.
+
+```mermaid
+flowchart LR
+    R[Local RPC fixture] --> I[Python Indexer + SQLite]
+    I --> P[Protocol]
+    C[Core] --> P
+    C --> V[Verifier]
+    P --> S[SDK]
+    V --> S
+    S <-->|Local HTTP| A[Compiled Go Archive]
+```
+
+The suite checks the reference capsule, expected digest, round-trip storage, rejection of a modified capsule and a missing object. See the [integration manifest](integration/baseline.json), [fixture server](integration/rpc_fixture.py) and [round-trip assertions](integration/roundtrip.js). The V3 source explorer remains a historical pinned snapshot. The newer implementation references are in the integration manifest. Contract tests are separate; the browser frontend remains V2.2.
+
 ## Engineering milestones
 
 | Track | Implemented foundation | Next engineering target |

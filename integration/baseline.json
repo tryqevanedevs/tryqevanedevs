@@ -1,0 +1,40 @@
+{
+  "schema": "qevane.local-integration/1",
+  "source": "synthetic-fixture",
+  "repositories": [
+    {
+      "repository": "tryqevanedevs/Qevane-core",
+      "commit": "db6c0098f62f268c750d66413ae278a2007cc0d6"
+    },
+    {
+      "repository": "tryqevanedevs/Qevane-protocol",
+      "commit": "4e858a9ac57a1a43b96469229c0ceb03d2c7fd48"
+    },
+    {
+      "repository": "tryqevanedevs/Qevane-verifier",
+      "commit": "764cc184b8519929bcc1974a5fee408b072a2985"
+    },
+    {
+      "repository": "tryqevanedevs/Qevane-indexer",
+      "commit": "3fe2e9b9579b10b7e2cefef51774b7098a506928"
+    },
+    {
+      "repository": "tryqevanedevs/Qevane-sdk",
+      "commit": "c1a5dd1c05bfd7980a0583a415cda25b7af6c4b7"
+    },
+    {
+      "repository": "tryqevanedevs/Qevane-archive",
+      "commit": "e4131dfb8f3ca423521baaba9f820a9404d080ae"
+    },
+    {
+      "repository": "tryqevanedevs/Qevane-contracts",
+      "commit": "23296b3c93e698b07a2e3ef431ebc1bd71c037b0"
+    }
+  ],
+  "workflow": ".github/workflows/integration.yml",
+  "limitations": [
+    "No live blockchain or proof authentication",
+    "Local services only",
+    "Commitment contract tested separately"
+  ]
+}

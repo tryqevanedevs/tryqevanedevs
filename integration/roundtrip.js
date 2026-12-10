@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { buildCapsule, verifyCapsule, ArchiveClient } from '@qevane/sdk';
+const observation = JSON.parse(readFileSync(process.argv[2] || 'observation.json','utf8'));
+const reference = JSON.parse(readFileSync(new URL('../examples/capsule.json',import.meta.url),'utf8'));
+const capsule = buildCapsule(observation,{source:'synthetic-fixture'});
+assert.deepEqual(capsule,reference);
+assert.equal(verifyCapsule(capsule,reference.integrity).expectedDigestMatches,true);
+assert.equal(verifyCapsule(capsule).chainAuthenticated,false);
+const archive = new ArchiveClient('http://127.0.0.1:18782');
+const id = await archive.store(capsule);
+assert.deepEqual(await archive.retrieve(id),capsule);
+const modified = structuredClone(capsule);
+modified.payload.state.gasUsed++;
+assert.equal(verifyCapsule(modified).integrityValid,false);
+await assert.rejects(()=>archive.store(modified),/Invalid capsule digest/);
+await assert.rejects(()=>archive.retrieve('0'.repeat(64)),/Archive read failed/);
+console.log(JSON.stringify({source:'synthetic-fixture',digest:capsule.integrity,objectId:id,chainAuthenticated:false,roundTrip:true},null,2));

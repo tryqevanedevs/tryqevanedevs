@@ -12,11 +12,25 @@
 
 </div>
 
+[Architecture](#system-architecture) · [Repositories](#repository-ecosystem) · [Protocol lifecycle](#protocol-lifecycle) · [Developer quickstart](#developer-quickstart) · [Verification](#verification-model) · [Engineering checks](#engineering-verification) · [Roadmap](#development-roadmap)
+
 ## Proof Beyond the Present
 
 Blockchain state is constantly changing. Qevane explores how historical observations can be reconstructed, packaged, preserved and examined beyond the moment of execution.
 
 Our development focus is a common evidence format that connects historical data acquisition, deterministic serialization, local verification and content-addressed preservation.
+
+## Engineering overview
+
+| Layer | Responsibility | Current boundary |
+| :--- | :--- | :--- |
+| Acquisition | Read-only EVM JSON-RPC observations | Provider-reported data |
+| Normalization | Safe quantities, block hashes, canonical JSON | Local deterministic processing |
+| Evidence | State Capsule v1 construction | Selected fields, no chain witnesses |
+| Verification | Envelope and SHA-256 checks | Content integrity, not chain authenticity |
+| Preservation | Content-addressed local HTTP storage | Single-node development service |
+| Commitment | Sender-specific digest registration | Experimental, undeployed contract |
+| Experience | Optical workspace and timeline | Browser-local V2.2 |
 
 ## System architecture
 
@@ -49,6 +63,169 @@ flowchart TD
 | [**Contracts**](https://github.com/tryqevanedevs/Qevane-contracts) | Experimental sender-specific digest commitments | Solidity · Foundry |
 | [**Docs**](https://github.com/tryqevanedevs/Qevane-docs) | Architecture, specifications and integration guides | Markdown · Mermaid |
 
+## Protocol lifecycle
+
+```mermaid
+sequenceDiagram
+    participant RPC as JSON-RPC
+    participant I as Indexer
+    participant P as Protocol
+    participant C as Core
+    participant V as Verifier
+    participant S as SDK
+    participant A as Archive
+    I->>RPC: eth_getBlockByNumber
+    RPC-->>I: Provider-reported block
+    I->>I: Normalize and persist observation
+    I-->>P: JSON observation
+    P->>C: Canonicalize and hash payload
+    C-->>P: SHA-256 digest
+    P-->>S: State Capsule v1
+    S->>V: Check envelope and digest
+    V-->>S: Integrity result
+    S->>A: POST /objects
+    A-->>S: Raw-byte object ID
+    S->>A: GET /objects/id
+    A-->>S: Stored JSON
+    S->>S: Recheck object and capsule digests
+```
+
+This is the local component interaction model. The SDK integration test uses a mocked Archive transport; the Lens frontend does not currently call this service.
+
+### Evidence envelope
+
+```text
+StateCapsule
+├── payload
+│   ├── format          qevane.state-capsule/1
+│   ├── source          rpc-observation | synthetic-fixture
+│   ├── block           number, date, protocol, authenticated
+│   ├── scope           selected evidence fields
+│   ├── coverage        completeness, chainWitnesses
+│   └── state           selected state observations
+├── algorithm           SHA-256
+└── integrity           canonical payload digest
+```
+
+A block observation can also carry its hash, timestamp, state root, receipts root and an optional chain ID. Those fields are not authenticated witnesses. The browser can include code and dependency fields; the standalone Protocol builder currently supports the state scope.
+
+### Deterministic digest
+
+```text
+canonical(payload) = recursively sorted JSON object keys
+                     + preserved array order
+                     + JSON scalar serialization
+
+integrity = hex(SHA-256(UTF8(canonical(payload))))
+objectId  = hex(SHA-256(raw stored JSON bytes))
+```
+
+The digest is a project-specific canonical JSON representation, not a claim of RFC 8785 conformance. The two identifiers are not interchangeable. See the [wire specification](https://github.com/tryqevanedevs/Qevane-docs/blob/main/spec/state-capsule-v1.md).
+
+## Dependency matrix
+
+| Component | Dependencies / interface | Output |
+| :--- | :--- | :--- |
+| Core | Node crypto | Canonical text, digest, normalized block |
+| Indexer | RPC + Python stdlib + SQLite | JSON Lines observations |
+| Protocol | Commit-pinned Core | State Capsule JSON |
+| Verifier | Commit-pinned Core | Integrity result |
+| SDK | Commit-pinned Protocol + Verifier | Client functions and Archive HTTP transport |
+| Archive | Go standard library | Raw JSON object / object ID |
+| Contracts | Solidity / EVM | Sender-specific commitment record |
+| Lens | Native browser APIs | Local capsule JSON |
+| Docs | Shared wire format | Engineering reference |
+
+## Developer quickstart
+
+### 01 / Construct and inspect a capsule
+
+The bundled input is a **synthetic fixture**. Run locally with Git and Node.js 20 or later.
+
+```bash
+git clone https://github.com/tryqevanedevs/Qevane-protocol.git
+git clone https://github.com/tryqevanedevs/Qevane-verifier.git
+
+cd Qevane-protocol
+npm install --ignore-scripts
+node src/cli.js --fixture examples/observation.json > ../capsule.json
+
+cd ../Qevane-verifier
+npm install --ignore-scripts
+node src/cli.js ../capsule.json
+```
+
+### 02 / Start local evidence storage
+
+```bash
+git clone https://github.com/tryqevanedevs/Qevane-archive.git
+cd Qevane-archive
+go test ./...
+go run . -dir .qevane-data -listen 127.0.0.1:8080
+```
+
+### 03 / Integrate with the SDK
+
+Clone [Qevane SDK](https://github.com/tryqevanedevs/Qevane-sdk), install its pinned dependencies with `npm install --ignore-scripts`, then run the following example from a file inside the SDK checkout with the local Archive service running.
+
+```javascript
+import { readFileSync } from 'node:fs';
+import {
+  buildCapsule,
+  verifyCapsule,
+  ArchiveClient
+} from './src/index.js';
+
+const observation = JSON.parse(
+  readFileSync('../Qevane-protocol/examples/observation.json', 'utf8')
+);
+
+const capsule = buildCapsule(observation, {
+  source: 'synthetic-fixture'
+});
+
+const result = verifyCapsule(capsule);
+if (!result.schemaValid || !result.integrityValid) {
+  throw new Error('Evidence integrity check failed');
+}
+
+const archive = new ArchiveClient('http://127.0.0.1:8080');
+const objectId = await archive.store(capsule);
+const restored = await archive.retrieve(objectId);
+
+console.log({ objectId, integrity: restored.integrity });
+```
+
+The package is not published to npm. For actual RPC observations and the complete local workflow, see the [integration guide](https://github.com/tryqevanedevs/Qevane-docs/blob/main/guides/local-integration.md).
+
+## Verification model
+
+| Check | Meaning |
+| :--- | :--- |
+| `schemaValid` | Basic supported envelope structure |
+| `integrityValid` | Recomputed payload digest matches the supplied digest |
+| `expectedDigestMatches` | Comparison against an optional independent digest; null if omitted |
+| `chainAuthenticated` | Always false in this baseline |
+
+An attacker can modify a payload and recompute its included digest. A trusted external digest is necessary to detect that substitution. Neither a matching digest nor a commitment registry authenticates the underlying historical state.
+
+### Archive interface
+
+| Method | Path | Purpose |
+| :--- | :--- | :--- |
+| POST | `/objects` | Store JSON, maximum 2 MiB; return content ID |
+| GET | `/objects/{id}` | Retrieve exact JSON bytes after storage integrity check |
+
+The SDK also checks the returned object's digest and its internal capsule integrity. The local service must not be exposed publicly without authentication, quotas and TLS.
+
+### Optional commitment interface
+
+```solidity
+function register(bytes32 digest) external;
+```
+
+The experimental registry records a digest for a sender and the block number, rejects zero and duplicate sender/digest registrations. Use the canonical payload digest with a `0x` prefix, not the Archive object ID. The contract is not audited or deployed.
+
 ## Technology
 
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
@@ -68,9 +245,41 @@ flowchart TD
 | [Protocol](https://github.com/tryqevanedevs/Qevane-protocol) | [![Validate](https://github.com/tryqevanedevs/Qevane-protocol/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/tryqevanedevs/Qevane-protocol/actions/workflows/validate.yml) |
 | [Verifier](https://github.com/tryqevanedevs/Qevane-verifier) | [![Validate](https://github.com/tryqevanedevs/Qevane-verifier/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/tryqevanedevs/Qevane-verifier/actions/workflows/validate.yml) |
 | [Indexer](https://github.com/tryqevanedevs/Qevane-indexer) | [![Validate](https://github.com/tryqevanedevs/Qevane-indexer/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/tryqevanedevs/Qevane-indexer/actions/workflows/validate.yml) |
-| [Sdk](https://github.com/tryqevanedevs/Qevane-sdk) | [![Validate](https://github.com/tryqevanedevs/Qevane-sdk/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/tryqevanedevs/Qevane-sdk/actions/workflows/validate.yml) |
+| [SDK](https://github.com/tryqevanedevs/Qevane-sdk) | [![Validate](https://github.com/tryqevanedevs/Qevane-sdk/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/tryqevanedevs/Qevane-sdk/actions/workflows/validate.yml) |
 | [Archive](https://github.com/tryqevanedevs/Qevane-archive) | [![Validate](https://github.com/tryqevanedevs/Qevane-archive/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/tryqevanedevs/Qevane-archive/actions/workflows/validate.yml) |
 | [Contracts](https://github.com/tryqevanedevs/Qevane-contracts) | [![Validate](https://github.com/tryqevanedevs/Qevane-contracts/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/tryqevanedevs/Qevane-contracts/actions/workflows/validate.yml) |
+
+### Validation pipeline
+
+```mermaid
+flowchart LR
+    A[Push or pull request] --> B[GitHub Actions checkout]
+    B --> C[Runtime setup]
+    C --> D[Dependency install if required]
+    D --> E[Unit or integration checks]
+    E --> F[Workflow conclusion]
+```
+
+| Runtime | Validation command |
+| :--- | :--- |
+| Node.js / Core, Protocol, Verifier, SDK | `npm test` |
+| Python / Indexer | `python3 -m unittest discover -s tests` |
+| Go / Archive | `go test ./...` |
+| Foundry / Contracts | `forge test` |
+| Lens | `npm run validate` |
+
+Badges report the actual GitHub workflow state; they are not production uptime or security audit indicators.
+
+## Engineering milestones
+
+| Track | Implemented foundation | Next engineering target |
+| :--- | :--- | :--- |
+| Data | RPC observation normalization, local SQLite | Reorg handling and finality policy |
+| Evidence | Canonical format, capsule construction | Authenticated headers and witness schemas |
+| Verification | SHA-256 envelope checks | State and receipt proof validation |
+| Storage | Local content addressing | Access controls, replication and retention |
+| Integration | Node SDK and browser-compatible wire format | Hosted API and actual browser integration |
+| Settlement | Experimental commitment registry | Contract review, audit and deployment design |
 
 ## Development roadmap
 

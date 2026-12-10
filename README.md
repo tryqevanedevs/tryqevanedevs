@@ -11,7 +11,7 @@
 [![Workspace](https://img.shields.io/badge/Lens-V2.2-ada7c8?style=flat-square)](https://github.com/tryqevanedevs/qevane-lens)
 
 
-**Official domain:** [qevane.com](https://qevane.com) · Hosting configuration pending.
+**Official domain:** [qevane.com](https://qevane.com)
 
 </div>
 
@@ -22,6 +22,8 @@
 Blockchain state is constantly changing. Qevane explores how historical observations can be reconstructed, packaged, preserved and examined beyond the moment of execution.
 
 Our development focus is a common evidence format that connects historical data acquisition, deterministic serialization, local verification and content-addressed preservation.
+
+[Developer portal source](https://github.com/tryqevanedevs/Qevane-docs) · Intended hostname: `docs.qevane.com` (activation pending).
 
 ## Engineering overview
 

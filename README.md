@@ -17,14 +17,6 @@
 
 [Architecture](#system-architecture) · [Repositories](#repository-ecosystem) · [Source explorer](#source-explorer) · [Reference fixture](#reproducible-evidence-reference) · [Protocol lifecycle](#protocol-lifecycle) · [Developer quickstart](#developer-quickstart) · [Verification](#verification-model) · [Engineering checks](#engineering-verification) · [Roadmap](#development-roadmap)
 
-## $QEVA — Official contract address
-
-- **Token:** Qevane ($QEVA)
-- **Contract address:** `0x855ffd86e147a57a2894fa5bd41b80ccfd15f389`
-- **Official website:** [qevane.com](https://qevane.com)
-
-Address supplied by the project owner. This reference does not establish active token utility or validate the contract on-chain.
-
 ## Proof Beyond the Present
 
 Blockchain state is constantly changing. Qevane explores how historical observations can be reconstructed, packaged, preserved and examined beyond the moment of execution.

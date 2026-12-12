@@ -6,6 +6,8 @@
 
 **Historical intelligence · Portable evidence · Verifiable infrastructure**
 
+**Building on [@Enter_Elysium](https://x.com/Enter_Elysium)**
+
 [![X](https://img.shields.io/badge/X-%40QevaneLens-17191d?style=flat-square&logo=x)](https://x.com/QevaneLens)
 [![Documentation](https://img.shields.io/badge/Engineering-Documentation-9daebc?style=flat-square)](https://github.com/tryqevanedevs/Qevane-docs)
 [![Workspace](https://img.shields.io/badge/Lens-V2.2-ada7c8?style=flat-square)](https://github.com/tryqevanedevs/qevane-lens)

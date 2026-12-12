@@ -74,6 +74,23 @@ flowchart TD
 | [**Contracts**](https://github.com/tryqevanedevs/Qevane-contracts) | Experimental sender-specific digest commitments | Solidity · Foundry |
 | [**Docs**](https://github.com/tryqevanedevs/Qevane-docs) | Architecture, specifications and integration guides | Markdown · Mermaid |
 
+## Runtime engineering expansion
+
+The runtime baseline connects a configured read-only RPC, API, SDK, local Go Archive and checkpointed worker. The [cross-repository integration suite](https://github.com/tryqevanedevs/Qevane-integration/actions) and [Docker Compose validation](https://github.com/tryqevanedevs/Qevane-infra/actions) have passed against a synthetic local fixture. The separate trie inclusion verifier checks a caller-supplied root, not canonical chain identity. The Lens frontend is not yet connected to a deployed backend. No live Elysium RPC, public production deployment or independent chain authentication has been verified.
+
+| Component | Responsibility | Stack |
+| :--- | :--- | :--- |
+| [**api**](https://github.com/tryqevanedevs/Qevane-api) | Backend API, RPC observations and capsule gateway | Node.js |
+| [**node**](https://github.com/tryqevanedevs/Qevane-node) | Checkpointed archive worker | Node.js |
+| [**proofs**](https://github.com/tryqevanedevs/Qevane-proofs) | Merkle Patricia trie inclusion against a supplied root | Node.js · ethers |
+| [**sync**](https://github.com/tryqevanedevs/Qevane-sync) | Bounded historical backfill and fork detection | Python · SQLite |
+| [**infra**](https://github.com/tryqevanedevs/Qevane-infra) | Pinned local multi-service deployment | Docker Compose |
+| [**observability**](https://github.com/tryqevanedevs/Qevane-observability) | Health probes, metrics and alert rules | Node.js · Prometheus |
+| [**benchmarks**](https://github.com/tryqevanedevs/Qevane-benchmarks) | Bounded HTTP latency and throughput measurements | Node.js |
+| [**integration**](https://github.com/tryqevanedevs/Qevane-integration) | Cross-repository synthetic RPC and archive tests | Node.js · Go |
+
+Start with [local deployment](https://github.com/tryqevanedevs/Qevane-infra) or [integration checks](https://github.com/tryqevanedevs/Qevane-integration). Feature and hardening branches are development starting points, not completed feature releases.
+
 ## Source explorer
 
 A reproducible snapshot of the companion repositories, with direct links to implementation and validation files at their recorded commits.
